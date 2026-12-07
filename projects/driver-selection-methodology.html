@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driver Selection Evaluation Methodology | Jason Xuong</title>
-<meta name="description" content="A structured, repeatable process for selecting the team's drivers for the dynamic events, designed to work without data from a running car.">
+<meta name="description" content="A simulator-based test and weighted scoring model for selecting the team's competition drivers, built to produce quantitative, comparable results without a running car.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -33,43 +33,52 @@
   <a class="back" href="../index.html">&larr; All projects</a>
 
   <h1>Driver Selection Evaluation Methodology</h1>
-  <p class="tags"><span>Driver performance</span><span>Methodology</span><span>Motorsport</span></p>
-  <p class="lede">A structured, repeatable process for selecting the team's drivers for the dynamic events, designed to work without data from a running car.</p>
+  <p class="tags"><span>Driver performance</span><span>Data analysis</span><span>MoTeC</span></p>
+  <p class="lede">A simulator-based test and weighted scoring model for selecting the team's competition drivers, built to produce quantitative, comparable results without a running car.</p>
 
   <dl class="facts">
     <div><dt>Role</dt><dd>Performance Engineer</dd></div>
-    <div><dt>Context</dt><dd>Sydney Motorsports</dd></div>
-    <div><dt>Tools</dt><dd><span class="placeholder">[Tools used]</span></dd></div>
+    <div><dt>Context</dt><dd>Sydney Motorsports, with one teammate</dd></div>
+    <div><dt>Tools</dt><dd>Assetto Corsa, MoTeC i2 Pro, Excel</dd></div>
     <div><dt>Year</dt><dd>2026</dd></div>
   </dl>
 
   <figure>
     <img src="../images/driver-eval.jpg" alt="Driver Selection Evaluation Methodology">
-    <figcaption>Replace with your best image of this project, and write a one-line caption.</figcaption>
+    <figcaption>Overview of the evaluation: a structured simulator test, telemetry and replays, and a weighted scoring model.</figcaption>
   </figure>
 
   <h2>The problem</h2>
-  <p>Driver selection has a direct effect on results in the dynamic events, so the team needed a method that was objective and could be defended to candidates. The main constraint was that no testing trip was planned before selection, so the evaluation could not rely on data from the competition car, which is electric.</p>
+  <p>Before competition, the team needed to finalise which drivers would compete in the dynamic events. The Performance team already had driver selection criteria, but they were designed around data from a running car, and no testing trip was planned before the decision was due.</p>
+  <p>The brief was to design a method that produced quantitative, comparable data, that the team could realistically set up, and that could be justified to the chief engineers reviewing it.</p>
 
   <h2>My role</h2>
-  <p>The Performance Lead tasked me with developing the evaluation methodology, which was then reviewed by the team's chief engineers.</p>
+  <p>I worked on this with one other team member. I was responsible for the results and ranking stage: defining the evaluation metrics, building the scoring model and the Excel workbook behind it, handling gaps in the data, and writing the final recommendation. I also helped structure the test protocol. My teammate set up the workflow for logging telemetry from the simulator into MoTeC.</p>
 
-  <h2>Approach</h2>
-  <p>I broke the requirements of a competition driver into criteria that could be assessed without the car. <span class="placeholder">[List the criteria and how each was assessed, e.g. simulator sessions, karting, consistency measures, feedback quality.]</span></p><p><span class="placeholder">[Explain how results were combined into a decision, e.g. a weighted scoring scheme, and how you kept assessment consistent between candidates.]</span></p>
+  <h2>Test method</h2>
+  <p>We used a sim racing rig running Assetto Corsa with an existing Formula SAE car model, on tracks that replicate the competition's dynamic events. Every candidate followed the same protocol: three minutes to set up the rig, three practice laps on the default setup, five laps to tune their own setup, then three timed autocross laps on that locked setup and a ten-lap endurance run on the default setup.</p>
+  <p>To keep the comparison fair, the car, tracks and setup were not revealed before testing, candidates declared any recent practice, sessions were scheduled in the morning where possible to limit fatigue, and each candidate's data was logged under a number rather than a name to avoid bias.</p>
 
+  <h2>Scoring model</h2>
+  <p>Lap time alone doesn't show how good a competition driver is, because a fast lap that hits cones still loses points. I combined five metrics, each chosen to reflect something that gains or loses points at competition.</p>
   <figure>
-    <img src="../images/driver-eval.jpg" alt="">
-    <figcaption>Add a second figure here: a plot, model screenshot or photo.</figcaption>
+    <img src="../images/driver-eval-weights.png" alt="Scoring weights for the five driver evaluation metrics" onerror="this.closest('figure').remove()">
+    <figcaption>The five metrics and their weightings in the final score.</figcaption>
   </figure>
+  <p>Penalties follow the FSAE rules: 2 seconds per cone and 20 seconds per off-track, counted from session replays. For consistency, I used only the last five endurance laps, because most drivers were still improving over the first five, so including them would have measured learning rather than consistency. Throttle application was measured at the point each car starts accelerating out of a corner, across three corners.</p>
+  <p>Because the metrics have different units (seconds, percentages and error counts), I converted each one to a z-score across the candidate pool, oriented so that a higher score is always better, then applied the weights to get a total. The weights are editable in the workbook, so reviewers can check how sensitive the ranking is to them.</p>
 
-  <h2>Review</h2>
-  <p><span class="placeholder">[How the chief engineers reviewed the methodology and what changed as a result.]</span></p>
+  <h2>Handling incomplete data</h2>
+  <p>Real test data is rarely complete. Where a candidate never reached full throttle in the measured corners, I removed that metric for them and rescaled their remaining weights. Where replay footage was missing, so cones couldn't be counted, I produced a second ranking without the driver-error metric so that candidate could still be compared. Where autocross data was missing, I substituted laps from the same candidate's endurance run, based on how closely the two correlated across the rest of the pool. Each adjustment is stated in the report so reviewers can judge it for themselves.</p>
 
   <h2>Outcome</h2>
-  <p><span class="placeholder">[Whether the methodology was adopted, how many candidates went through it, and any results you can share.]</span></p>
+  <p>Nine candidates were tested. The quickest driver on raw lap time, who was also the most consistent in endurance, dropped to third once penalties were applied, after hitting 26 cones and going off track twice in three autocross laps. The recommended driver for autocross and endurance was the most balanced performer across all five metrics, not the fastest over a single lap. <span class="placeholder">[Add whether the team adopted the recommendation.]</span></p>
+
+  <h2>Limitations</h2>
+  <p>A simulator can't reproduce the physical demands of driving a Formula SAE car or real steering loads, and the car model is combustion-engined while the team's car is electric. Three autocross laps is a small sample, and candidates with more sim experience start further along the learning curve. Track limits are also set by the track's creator rather than by real cones. The main next step we proposed is a custom simulator model of the team's own car, built from its measured parameters.</p>
 
   <h2>What I'd do differently</h2>
-  <p><span class="placeholder">[One or two lessons, e.g. how you would validate the method once car data becomes available.]</span></p>
+  <p><span class="placeholder">[One or two lessons, e.g. comparing the ranking with real on-track data once testing happens, running a sensitivity check on the weights, or using more autocross laps per candidate.]</span></p>
 
 </main>
 <footer class="site-footer">
