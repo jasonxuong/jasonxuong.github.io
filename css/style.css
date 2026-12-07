@@ -186,6 +186,7 @@ img { max-width: 100%; display: block; }
   color: var(--muted);
   margin: 0 0 14px;
 }
+.tags span { white-space: nowrap; }
 .tags span + span::before { content: "·"; margin: 0 .7em; }
 
 .project p.summary { margin: 0; font-size: 20px; }
