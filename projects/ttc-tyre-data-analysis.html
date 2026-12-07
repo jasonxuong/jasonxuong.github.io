@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tyre Data Processing and Analysis in MATLAB | Jason Xuong</title>
-<meta name="description" content="Processing raw Tire Test Consortium (TTC) data in MATLAB to characterise tyre behaviour and provide inputs for the team's vehicle models.">
+<title>Comparing Formula Student Tyres with TTC Data | Jason Xuong</title>
+<meta name="description" content="Processing Tire Test Consortium cornering data in MATLAB to compare five candidate tyres at two inflation pressures and rank them for the team's car.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -32,9 +32,9 @@
 <main class="article">
   <a class="back" href="../index.html">&larr; All projects</a>
 
-  <h1>Tyre Data Processing and Analysis in MATLAB</h1>
+  <h1>Comparing Formula Student Tyres with TTC Data</h1>
   <p class="tags"><span>Tyres</span><span>MATLAB</span><span>Data analysis</span></p>
-  <p class="lede">Processing raw Tire Test Consortium (TTC) data in MATLAB to characterise tyre behaviour and provide inputs for the team's vehicle models.</p>
+  <p class="lede">Processing Tire Test Consortium cornering data in MATLAB to compare five candidate tyres at two inflation pressures and rank them for the team's car.</p>
 
   <dl class="facts">
     <div><dt>Role</dt><dd>Performance Engineer</dd></div>
@@ -44,29 +44,39 @@
   </dl>
 
   <figure>
-    <img src="../images/ttc.jpg" alt="Tyre Data Processing and Analysis in MATLAB">
-    <figcaption>Replace with your best image of this project, and write a one-line caption.</figcaption>
+    <img src="../images/ttc.jpg" alt="Comparing Formula Student Tyres with TTC Data">
+    <figcaption>How each tyre was assessed, and the resulting ranking. Plots and force values are left out because Tire Test Consortium data can't be published openly.</figcaption>
   </figure>
 
   <h2>The problem</h2>
-  <p>Tyres generate all of the car's grip, so vehicle models are only as accurate as their tyre data. The Formula SAE Tire Test Consortium provides extensive test-rig data, but it is supplied as large raw datasets that must be cleaned, segmented and interpreted before they are useful for design decisions.</p>
+  <p>Tyres generate all of the car's grip, so choosing the right one is one of the highest-impact decisions on the car. The team was considering five tyres: the Hoosier R25B and R20 in 10-inch, the Hoosier R20 and Goodyear D2704 in 13-inch, and an Avon 10-inch. The Formula SAE Tire Test Consortium (TTC) provides rig-test data for these tyres, but as large raw datasets that need processing before they can support a decision.</p>
 
   <h2>My role</h2>
-  <p>I wrote the MATLAB processing and analysis for <span class="placeholder">[the tyre(s) and test rounds you used]</span>. <span class="placeholder">[Note who used your results.]</span></p>
+  <p>I processed and analysed the TTC cornering data in MATLAB, compared the tyres head to head at 55 kPa and 83 kPa, and produced a ranking for the team. <span class="placeholder">[Note who used the results, e.g. the vehicle dynamics lead.]</span></p>
 
   <h2>Approach</h2>
-  <p>I built a workflow that imports the raw data, removes warm-up and transition sections, and separates the remaining data by test condition: normal load, slip angle, inclination angle and inflation pressure. From there I produced <span class="placeholder">[e.g. lateral force against slip angle at each load]</span> to compare how the tyre behaves across operating conditions.</p><p><span class="placeholder">[If you fitted a tyre model (e.g. Pacejka Magic Formula) or extracted parameters such as cornering stiffness or friction coefficient, describe it here.]</span></p>
+  <p><strong>Four views of each tyre.</strong> For every tyre and pressure I looked at:</p>
+  <ul>
+    <li><strong>Lateral force against slip angle:</strong> how much grip the tyre produces for a given steering input.</li>
+    <li><strong>Lateral force against normal load:</strong> how grip scales with load, summarised as a lateral friction coefficient (peak lateral force divided by normal load).</li>
+    <li><strong>Loaded radius against normal load:</strong> vertical stiffness, from the gradient of a linear fit.</li>
+    <li><strong>Outside tread temperature against normal load:</strong> how much heat the tyre builds up, and the risk of overheating.</li>
+  </ul>
+  <p><strong>Comparisons that isolate one variable.</strong> I compared the tyres in pairs: R25B against R20 (two generations of the same compound), then R20 against the Avon. When the 13-inch Goodyear beat the 10-inch R20, it wasn't clear whether that was the compound or the larger size, so I added a like-for-like comparison of the R20 and Goodyear, both in 13-inch.</p>
+  <p><strong>Fair comparisons across different test plans.</strong> The tyres weren't all tested at the same loads, so I only compared slip angle curves at normal loads both tyres had been tested at, and ignored the rest.</p>
 
-  <figure>
-    <img src="../images/ttc.jpg" alt="">
-    <figcaption>Add a second figure here: a plot, model screenshot or photo.</figcaption>
-  </figure>
+  <h2>Combined lateral and longitudinal force</h2>
+  <p>To see how each tyre trades cornering grip for braking and traction, I fitted a quadratic curve to longitudinal force against lateral force. The raw data was too scattered for a reliable fit, so in MATLAB I first removed dispersed points with a k-nearest-neighbour filter, then removed a cluttered band around zero lateral force, before fitting each run. I compiled the fitted curves for every tyre into one plot per pressure for direct comparison.</p>
 
-  <h2>Validation</h2>
-  <p><span class="placeholder">[How you checked the processing, e.g. comparing against published TTC summaries or checking that fitted curves match the data.]</span></p>
+  <h2>Findings</h2>
+  <p>Overall, the 13-inch Hoosier R20 came out on top. At 83 kPa it matched the Goodyear D2704's peak lateral force and produced more lateral force at low slip angles, which is where the car spends most of its time in a typical corner. At 55 kPa the Goodyear reached higher peak grip, but only at larger slip angles.</p>
+  <p>The like-for-like comparison mattered: against the 10-inch R20, the Goodyear looked clearly better, but with both tyres at 13 inches the R20 matched or beat it at the higher pressure. The newer R20 also improved on the older R25B in most areas, and the Avon ranked last at both pressures.</p>
 
   <h2>Outcome</h2>
-  <p><span class="placeholder">[What the analysis was used for, e.g. tyre selection, pressure targets or inputs to lap-time and suspension models.]</span></p>
+  <p><span class="placeholder">[Add which tyre and pressure the team chose, and how your analysis fed into that decision.]</span></p>
+
+  <h2>What I'd do differently</h2>
+  <p><span class="placeholder">[One or two lessons, e.g. comparing friction coefficients at the same normal load (grip per unit load falls as load rises), or fitting a full tyre model such as the Pacejka Magic Formula.]</span></p>
 
 </main>
 <footer class="site-footer">
