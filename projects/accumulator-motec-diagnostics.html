@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css">
-<script src="../js/main.js"></script>
+<link rel="stylesheet" href="../css/style.css?v=4">
+<script src="../js/main.js?v=4"></script>
 </head>
 <body>
 <header class="site-header">
@@ -61,13 +61,14 @@
 
   <h2>Findings</h2>
   <p>Across the sessions, the faults fell into four patterns:</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Fault pattern</th><th>Code</th><th>Where it appeared</th><th>Likely cause</th></tr></thead>
+  <div class="table-wrap"><table class="faults">
+    <colgroup><col style="width:36%"><col style="width:11%"><col style="width:21%"><col style="width:32%"></colgroup>
+    <thead><tr><th>Fault pattern</th><th>Code</th><th>Seen in</th><th>Likely cause</th></tr></thead>
     <tbody>
-      <tr><td>Magnetising and torque current collapse to zero while the motor is turning and torque is requested</td><td>3587</td><td>Test 3 (M2), Test 5 (M1), Test 7 (M2)</td><td>Failed setpoint message or transmission error: the motor phase or CAN connection to the inverter</td></tr>
-      <tr><td>Fault raised with the car stationary and every other channel valid</td><td>3587</td><td>Test 3 (M1), Tests 4 and 6</td><td>Communication (CAN) error, not a motor fault</td></tr>
-      <tr><td>Fault right after a run, with brief motor shutdowns; inverter temperatures falling under positive torque request</td><td>1049</td><td>Tests 4, 5 (M2) and 7</td><td>DC bus not charging correctly: wiring between the inverter and DC bus, or the IGBT stage</td></tr>
-      <tr><td>Motor temperature reading implausibly high</td><td>2347</td><td>21 July, both motors</td><td>Motor temperature measurement; resolved before the 22 July tests</td></tr>
+      <tr><td>Magnetising and torque current collapse to zero while the motor is turning and torque is requested</td><td><span class="code">3587</span></td><td>Test 3 (M2), Test 5 (M1), Test 7 (M2)</td><td>Failed setpoint message or transmission error: the motor phase or CAN connection to the inverter</td></tr>
+      <tr><td>Fault raised with the car stationary and every other channel valid</td><td><span class="code">3587</span></td><td>Test 3 (M1), Tests 4 and 6</td><td>Communication (CAN) error, not a motor fault</td></tr>
+      <tr><td>Fault right after a run, with brief motor shutdowns; inverter temperatures falling under positive torque request</td><td><span class="code">1049</span></td><td>Tests 4, 5 (M2) and 7</td><td>DC bus not charging correctly: wiring between the inverter and DC bus, or the IGBT stage</td></tr>
+      <tr><td>Motor temperature reading implausibly high</td><td><span class="code">2347</span></td><td>21 July, both motors</td><td>Motor temperature measurement; resolved before the 22 July tests</td></tr>
     </tbody>
   </table></div>
   <p>The most important was the first: in three separate tests, currents logged normally until the fault, then stopped responding to torque requests entirely. The second recurring issue was error 1049. In one case, the inverter and IGBT temperatures started falling while torque was still being requested, which suggests the inverter had already shut down before the fault was reported.</p>

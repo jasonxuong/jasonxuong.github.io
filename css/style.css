@@ -312,16 +312,42 @@ figcaption { font-family: var(--sans); font-size: 14px; color: var(--muted); mar
 /* ---------- Tables (project pages) ---------- */
 
 .table-wrap { overflow-x: auto; margin: 24px 0 28px; }
-.article table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 15px; line-height: 1.45; }
+.article table { width: 100%; border-collapse: collapse; table-layout: fixed; font-family: var(--sans); font-size: 14.5px; line-height: 1.5; }
 .article th {
   text-align: left;
-  font-size: 12px;
+  vertical-align: bottom;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--muted);
-  border-bottom: 1px solid var(--text);
-  padding: 8px 12px 8px 0;
+  border-bottom: 1.5px solid var(--text);
+  padding: 0 14px 10px 0;
 }
-.article td { border-bottom: 1px solid var(--rule); padding: 12px 12px 12px 0; vertical-align: top; }
-.article td:nth-child(2) { font-weight: 600; white-space: nowrap; }
+.article td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); padding: 14px 14px 14px 0; }
+.article th:last-child, .article td:last-child { padding-right: 0; }
+.article td:first-child { color: var(--text); }
+.article td:nth-child(3), .article td:nth-child(4) { color: var(--muted); }
+.article table.reqs td:first-child { font-weight: 600; }
+.article table.reqs td:nth-child(2) { color: var(--text); }
+.code {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+@media (max-width: 720px) {
+  .article table.reqs td:first-child { margin-bottom: 2px; }
+  .article table, .article thead, .article tbody, .article tr, .article td { display: block; width: 100%; }
+  .article colgroup, .article thead { display: none; }
+  .article tr { border-bottom: 1px solid var(--rule); padding: 12px 0; }
+  .article td { border: none; padding: 3px 0; }
+  .article table.faults td:nth-child(3)::before { content: "Seen in: "; font-weight: 600; color: var(--text); }
+  .article table.faults td:nth-child(4)::before { content: "Likely cause: "; font-weight: 600; color: var(--text); }
+}
