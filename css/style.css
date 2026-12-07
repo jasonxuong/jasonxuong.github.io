@@ -251,6 +251,7 @@ img { max-width: 100%; display: block; }
 .article h2.section-label { font-size: 13px; letter-spacing: .2em; margin: 56px 0 8px; }
 
 figure { margin: 36px 0; }
+figure video { width: 100%; border-radius: 6px; background: var(--thumb-bg); display: block; }
 figure img { border-radius: 6px; background: var(--thumb-bg); width: 100%; }
 figcaption { font-family: var(--sans); font-size: 14px; color: var(--muted); margin-top: 10px; }
 

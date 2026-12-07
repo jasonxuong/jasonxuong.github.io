@@ -19,6 +19,13 @@
       });
     }
 
+    // Show download links only once the file exists in the repo
+    document.querySelectorAll("[data-requires]").forEach(function (el) {
+      fetch(el.getAttribute("data-requires"), { method: "HEAD" })
+        .then(function (r) { if (r.ok) el.hidden = false; })
+        .catch(function () {});
+    });
+
     // Category filter on the home page
     var buttons = document.querySelectorAll(".filters button");
     var projects = document.querySelectorAll(".project");
